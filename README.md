@@ -16,7 +16,7 @@ React 18, TypeScript, Redux Toolkit, React Router 6, styled-components, Chart.js
 
 ## Запуск
 
-Нужен Node.js 18 или новее. Ключи API не требуются.
+Нужен Node.js 22. Ключи API не требуются.
 
 ```bash
 npm ci
