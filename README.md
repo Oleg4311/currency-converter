@@ -35,7 +35,7 @@ npm run build                      # сборка в build/
 - GitHub Pages этого репозитория собирается из ветки `gh-pages`, где лежат исходники, а не сборка, поэтому там виден только README.
 - Create React App больше не развивается, зависимости не обновлялись.
 
-## Доработки (2026, с помощью Claude Code)
+## Доработки (2026)
 
 - Адрес API заменён на актуальный (старый отвечает перенаправлением без CORS-заголовков).
 - Конвертер раньше знал только валюты первой страницы списка; теперь загружает все курсы.
@@ -47,4 +47,4 @@ npm run build                      # сборка в build/
 
 ## English
 
-A 2023 learning project: exchange rates from the Frankfurter API with a paginated list, a toy wallet, a rate chart and a converter (React, TypeScript, Redux Toolkit). Run `npm ci && npm start`; no API key needed. In 2026, with Claude Code, the API URL was updated, the converter and wallet calculations were fixed (the wallet is now EUR-based), and tests and CI were added.
+A 2023 learning project: exchange rates from the Frankfurter API with a paginated list, a toy wallet, a rate chart and a converter (React, TypeScript, Redux Toolkit). Run `npm ci && npm start`; no API key needed. In 2026, the API URL was updated, the converter and wallet calculations were fixed (the wallet is now EUR-based), and tests and CI were added.
