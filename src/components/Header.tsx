@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { NavLink, useMatch } from "react-router-dom";
 import { StyledHeader } from "../assets/styles/HeaderStyled";
 

@@ -13,10 +13,6 @@ import { AppDispatch } from '../redux/store';
 import { StyledCurrencyList, StyledCurrencyItem, StyledHeader } from '../assets/styles/CurrencyListStyled';
 import Pagination from './Pagination';
 
-interface CurrencyProps {
-    name: string;
-    rate: number;
-}
 
 const CurrencyList: React.FC = () => {
     const dispatch = useDispatch<AppDispatch>();

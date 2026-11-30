@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { HomeContainer } from '../assets/styles/HomeStyled'; // Путь к вашим стилям
 
 interface HomeProps {
@@ -11,10 +12,10 @@ const Home: React.FC<HomeProps> = ({ isLight }) => {
             <h1>Добро пожаловать в приложение Курсы валют!</h1>
             <p>Выберите интересующий вас раздел:</p>
             <ul>
-                <li><a href="/currency-list">Список валют</a></li>
-                <li><a href="/wallet-operations">Операции с кошельком</a></li>
-                <li><a href="/currency-chart">График валют</a></li>
-                <li><a href="/currency-converter">Конвертер валют</a></li>
+                <li><Link to="/currency-list">Список валют</Link></li>
+                <li><Link to="/wallet-operations">Операции с кошельком</Link></li>
+                <li><Link to="/currency-chart">График валют</Link></li>
+                <li><Link to="/currency-converter">Конвертер валют</Link></li>
             </ul>
         </HomeContainer>
     );
