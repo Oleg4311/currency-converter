@@ -1,46 +1,50 @@
-# Getting Started with Create React App
+# Курсы валют
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Небольшое учебное приложение на React и TypeScript, 31 октября – 2 ноября 2023 (по датам коммитов): курсы валют из открытого API [Frankfurter](https://frankfurter.dev/). Автор по истории коммитов: Олег ([Oleg4311](https://github.com/Oleg4311)), full-stack разработчик (коммиты сделаны под двумя именами: `Oleg` и `osbelyi`).
 
-## Available Scripts
+## Разделы
 
-In the project directory, you can run:
+- **Список валют**: курсы к евро, по 10 на странице.
+- **Операции с кошельком**: игрушечный кошелёк со стартовым балансом 10 000 EUR, покупка и продажа по текущему курсу. Баланс живёт только на открытой странице.
+- **График валют**: курс выбранной валюты к евро за 7, 30, 90 или 365 дней.
+- **Конвертер валют**: пересчёт суммы между двумя валютами.
+- Светлая и тёмная темы.
 
-### `npm start`
+## Стек
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+React 18, TypeScript, Redux Toolkit, React Router 6, styled-components, Chart.js, axios, Create React App.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Запуск
 
-### `npm test`
+Нужен Node.js 18 или новее. Ключи API не требуются.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm ci
+npm start                          # http://localhost:3000
+npm test -- --watchAll=false       # тесты
+npm run build                      # сборка в build/
+```
 
-### `npm run build`
+## Ограничения
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Всё зависит от стороннего API `api.frankfurter.dev` (используется версия `v1`, которую сервис помечает устаревающей в пользу `v2`).
+- Это данные справочных курсов, а не котировки для реальных сделок; настоящих операций с деньгами нет.
+- Сообщения интерфейса частично на английском.
+- Состояние загрузки общее для всех запросов; вёрстка не проверялась на телефонах.
+- Тестами покрыты только расчёты конвертации и кошелька.
+- GitHub Pages этого репозитория собирается из ветки `gh-pages`, где лежат исходники, а не сборка, поэтому там виден только README.
+- Create React App больше не развивается, зависимости не обновлялись.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Доработки (2026, с помощью Claude Code)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Адрес API заменён на актуальный (старый отвечает перенаправлением без CORS-заголовков).
+- Конвертер раньше знал только валюты первой страницы списка; теперь загружает все курсы.
+- Кошелёк считался в рублях, курса которых API не отдаёт, и неверно пересчитывал стоимость; базовой валютой стал евро.
+- Ссылки на главной больше не перезагружают страницу; удалены `.idea` и неиспользуемый компонент.
+- Добавлены тесты и CI.
 
-### `npm run eject`
+Состояние до доработок отмечено тегом `original`.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## English
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+A 2023 learning project: exchange rates from the Frankfurter API with a paginated list, a toy wallet, a rate chart and a converter (React, TypeScript, Redux Toolkit). Run `npm ci && npm start`; no API key needed. In 2026, with Claude Code, the API URL was updated, the converter and wallet calculations were fixed (the wallet is now EUR-based), and tests and CI were added.

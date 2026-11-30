@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE_URL = 'https://api.frankfurter.app';
+const BASE_URL = 'https://api.frankfurter.dev/v1';
 
 export const fetchLatestRates = async (from: string = 'EUR', page: number = 1, pageSize: number = 10) => {
     const allCurrencies = await fetchAvailableCurrencies();
@@ -18,6 +18,12 @@ export const fetchLatestRates = async (from: string = 'EUR', page: number = 1, p
     
     const response = await axios.get(`${BASE_URL}/latest?from=${from}&to=${currencyString}`);
     return response.data;
+};
+
+// Все курсы одним запросом (для конвертера и кошелька); сама база добавляется с курсом 1.
+export const fetchAllRates = async (from: string = 'EUR') => {
+    const response = await axios.get(`${BASE_URL}/latest?from=${from}`);
+    return { ...response.data, rates: { ...response.data.rates, [from]: 1 } };
 };
 
 export const fetchHistoricalRates = async (date: string) => {

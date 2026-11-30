@@ -3,10 +3,11 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   fetchDataThunk,
   selectCurrencies,
-  selectLatestRates,
+  selectAllRates,
   selectStatus,
 } from "../redux/exchangeSlice";
 import { AppDispatch } from "../redux/store";
+import { convert } from "../utils/rates";
 import {
   ConverterContainer,
   ConversionControls,
@@ -16,7 +17,7 @@ import {
 
 const CurrencyConverter: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const latestRates = useSelector(selectLatestRates);
+  const allRates = useSelector(selectAllRates);
   const availableCurrencies = useSelector(selectCurrencies);
   const status = useSelector(selectStatus);
   const [amount, setAmount] = useState<number>(1);
@@ -31,12 +32,12 @@ const CurrencyConverter: React.FC = () => {
   }, [dispatch, availableCurrencies]);
 
   useEffect(() => {
-    if (!latestRates) {
-      dispatch(fetchDataThunk({ type: "latestRates" }));
+    if (!allRates) {
+      dispatch(fetchDataThunk({ type: "allRates" }));
     }
-  }, [dispatch, latestRates]);
+  }, [dispatch, allRates]);
 
-  if (status === "loading" && !latestRates) {
+  if (status === "loading" && !allRates) {
     return <div>Loading...</div>;
   }
 
@@ -44,27 +45,12 @@ const CurrencyConverter: React.FC = () => {
     return <div>Error loading data</div>;
   }
 
-  if (!latestRates) {
+  if (!allRates) {
     return <div>No available currency rates</div>;
   }
 
   const convertCurrency = () => {
-    if (latestRates) {
-      const rateFrom = latestRates[fromCurrency];
-      const rateTo = latestRates[toCurrency];
-      if (
-        typeof rateFrom === "number" &&
-        typeof rateTo === "number" &&
-        !isNaN(rateFrom) &&
-        !isNaN(rateTo) &&
-        !isNaN(amount)
-      ) {
-        const converted = (amount * rateTo) / rateFrom;
-        setConvertedAmount(converted);
-      } else {
-        setConvertedAmount(null);
-      }
-    }
+    setConvertedAmount(convert(amount, fromCurrency, toCurrency, allRates));
   };
 
   return (

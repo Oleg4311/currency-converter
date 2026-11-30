@@ -1,9 +1,10 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import { fetchAvailableCurrencies, fetchLatestRates, fetchHistoricalRates, fetchTimeSeriesRates, fetchConversion } from './api';
+import { fetchAvailableCurrencies, fetchLatestRates, fetchHistoricalRates, fetchTimeSeriesRates, fetchConversion, fetchAllRates } from './api';
 
 interface ExchangeState {
     currencies: Record<string, string> | null;
     latestRates: Record<string, number> | null;
+    allRates: Record<string, number> | null;
     historicalData: Record<string, number> | null;
     timeSeriesData: Record<string, Record<string, number>> | null;
     conversionResult: Record<string, number> | null;
@@ -27,13 +28,14 @@ interface FetchParams {
 }
 
 interface FetchDataArgs {
-    type: 'currencies' | 'latestRates' | 'historicalRates' | 'timeSeriesRates' | 'conversion';
+    type: 'currencies' | 'latestRates' | 'allRates' | 'historicalRates' | 'timeSeriesRates' | 'conversion';
     params?: FetchParams;
 }
 
 const initialState: ExchangeState = {
     currencies: null,
     latestRates: null,
+    allRates: null,
     historicalData: null,
     timeSeriesData: null,
     conversionResult: null,
@@ -55,6 +57,8 @@ export const fetchDataThunk = createAsyncThunk<any, FetchDataArgs>(
                 const page = args.params?.page || 1;
                 const pageSize = args.params?.pageSize || 10;
                 return { type: 'latestRates', data: await fetchLatestRates(fromCurrency, page, pageSize) };
+            case 'allRates':
+                return { type: 'allRates', data: await fetchAllRates() };
             case 'historicalRates':
                 const date = args.params?.date;
                 if (!date) {
@@ -103,6 +107,9 @@ const exchangeSlice = createSlice({
                     case 'latestRates':
                         state.latestRates = action.payload.data.rates;
                         break;
+                    case 'allRates':
+                        state.allRates = action.payload.data.rates;
+                        break;
                     case 'historicalRates':
                         state.historicalData = action.payload.data.rates;
                         break;
@@ -128,6 +135,7 @@ export default exchangeSlice.reducer;
 // Selectors
 export const selectCurrencies = (state: any) => state.exchange.currencies;
 export const selectLatestRates = (state: any) => state.exchange.latestRates;
+export const selectAllRates = (state: any) => state.exchange.allRates;
 export const selectHistoricalData = (state: any) => state.exchange.historicalData;
 export const selectTimeSeriesData = (state: any) => state.exchange.timeSeriesData;
 export const selectConversionResult = (state: any) => state.exchange.conversionResult;
