@@ -25,7 +25,7 @@ const App: React.FC = () => {
   return (
     <ThemeProvider theme={theme === "light" ? LightTheme : DarkTheme}>
       <GlobalStyle />
-      <Router>
+      <Router basename={import.meta.env.BASE_URL}>
         <AppContainer>
           <Header toggleTheme={toggleTheme} isLight={theme === "light"} />
           <Routes>
