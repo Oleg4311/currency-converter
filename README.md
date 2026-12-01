@@ -12,7 +12,7 @@
 
 ## Стек
 
-React 18, TypeScript, Redux Toolkit, React Router 6, styled-components, Chart.js, axios, Create React App.
+React 18, TypeScript, Redux Toolkit, React Router 7, styled-components, Chart.js, axios, Vite.
 
 ## Запуск
 
@@ -21,7 +21,7 @@ React 18, TypeScript, Redux Toolkit, React Router 6, styled-components, Chart.js
 ```bash
 npm ci
 npm start                          # http://localhost:3000
-npm test -- --watchAll=false       # тесты
+npm test       # тесты
 npm run build                      # сборка в build/
 ```
 
@@ -33,7 +33,6 @@ npm run build                      # сборка в build/
 - Состояние загрузки общее для всех запросов; вёрстка не проверялась на телефонах.
 - Тестами покрыты только расчёты конвертации и кошелька.
 - GitHub Pages этого репозитория собирается из ветки `gh-pages`, где лежат исходники, а не сборка, поэтому там виден только README.
-- Create React App больше не развивается, зависимости не обновлялись.
 
 ## Доработки (2026)
 
